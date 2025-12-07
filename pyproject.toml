@@ -1,0 +1,27 @@
+[project]
+name = "sps-genai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.117.1",
+    "ipykernel>=7.0.1",
+    "matplotlib>=3.10.7",
+    "numpy>=2.3.3",
+    "pillow>=12.0.0",
+    "spacy>=3.8.7",
+    "torch>=2.9.0",
+    "torchvision>=0.24.0",
+    "tqdm>=4.67.1",
+    "uvicorn>=0.36.0",
+    "transformers",
+    "datasets",
+    "accelerate",
+]
+
+
+[tool.uv.workspace]
+members = [
+    "sps_genai",
+]
