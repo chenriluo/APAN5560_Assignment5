@@ -69,13 +69,15 @@ class TextGenerationRequest(BaseModel):
     length: int
 
 # ====== LLM Section（fine-tuned GPT-2 for QA） ======
-LLM_MODEL_DIR = "saved_models/gpt2_qa"
+
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+LLM_MODEL_DIR = "dlwts/gpt2_qa_finetuned"
 
 tokenizer_llm = AutoTokenizer.from_pretrained(LLM_MODEL_DIR)
-model_llm = AutoModelForCausalLM.from_pretrained(LLM_MODEL_DIR).to(device)
-
-if tokenizer_llm.pad_token is None:
-    tokenizer_llm.pad_token = tokenizer_llm.eos_token
+model_llm = AutoModelForCausalLM.from_pretrained(LLM_MODEL_DIR)
+model_llm.to(device)
+model_llm.eval()
 
 
 @app.get("/")
